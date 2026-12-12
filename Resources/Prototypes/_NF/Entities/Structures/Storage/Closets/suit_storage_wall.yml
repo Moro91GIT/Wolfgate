@@ -1,3 +1,4 @@
+# WOLFGATE START: Update wall-mounted suit storage sprites, name, description and sounds.
 - type: entity
   id: SuitStorageWallmount
   parent:
@@ -33,3 +34,4 @@
       path: /Audio/Machines/boltsup.ogg
     denySound:
       path: /Audio/Machines/airlock_deny.ogg
+# WOLFGATE END

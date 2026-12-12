@@ -3190,3 +3190,6 @@ unmarked:
   - path: Resources/Textures/_NF/Clothing/Head/Hardsuits/scaf.rsi/
     module: null
     reason: Vulpkanin helmet for mercenary SCAF suit.
+  - path: Resources/Textures/_NF/Structures/Storage/suit_storage_wall.rsi/
+    module: null
+    reason: wallmount locker resprites

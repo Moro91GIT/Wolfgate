@@ -332,6 +332,7 @@
       map: ["enum.StorageVisualLayers.Door"]
       color: "#5fa31e"
     - state: door-decal-line-01 # WOLFGATE(Resprites): Changed the displayed decal to better fit with the resprited icon.
+    - state: door-decal-line-01 # WOLFGATE(Resprites): Changed the displayed decal to better fit with the resprited icon.
       map: [ decal1 ]
       color: "#074dd1"
     - state: door-decal-eva-02

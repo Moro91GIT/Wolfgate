@@ -36,3 +36,33 @@ reaches players at the next engine bump.
   run is one short clip that the client kept trying to place past its end, about every frame, until it was deleted.
 - **Wanted:** clamp to the clip's length (or stop the source) when the computed offset is past the end, instead of
   setting it and logging an AL error each frame. This is a client fix, so it goes upstream.
+
+## Server: System.Text.Json 10.0.0 has two known denial of service vulnerabilities
+
+- **Where:** `Directory.Packages.props`. `Robust.Server`, `Robust.Client` and `Robust.Shared.Scripting` use it.
+- **Evidence:** every restore warns NU1903 for GHSA-jhxf-6qff-p2jg and GHSA-mr7c-36pq-2g89. Both are fixed in 10.0.16.
+- **Wanted:** pin 10.0.16 on Lupine's stack. Players run the stock engine, so their client waits for upstream's bump.
+
+## Client: the tile atlas is close to 2048 pixels tall
+
+- **Where:** `Robust.Client/Map/ClydeTileDefinitionManager.cs`, which packs every tile into one texture.
+- **Evidence:** 4,019 tiles made a 2048 x 2016 atlas on 2026-12-18. Past 4,096 tiles it grows wider than 2048, and the
+  engine's own warning says some machines have no textures that large.
+- **Wanted:** more than one atlas, or a check of the machine's limit. This is a client fix, so it goes upstream. Until
+  then, count tiles before a large batch of new ones goes in.
+
+## Client: `RichTextEntry` measures line widths on the first pass's markup context
+
+- **Where:** `Robust.Client/UserInterface/RichTextEntry.cs`, `Update`, which calls `CalculateLineWidths` with the
+  `MarkupDrawingContext` its word-wrap pass has just used. It came with upstream's RichTextLabel alignment (#6973)
+  and reached Wolfgate with the bump to v299.
+- **Evidence:** a message that closes a tag it never opened pops the default font or colour in the first pass, and the
+  second pass pops an empty stack: `InvalidOperationException: Stack empty` from `ItalicTag.PopDrawContext`, out of
+  `RichTextLabel.MeasureOverride`. A speech bubble draws only the `BubbleContent` part of a chat wrap, and the sign
+  languages' and the Moyo light-speech wraps closed their italic inside it, so since the bump those lines showed in
+  the chat log with no bubble over the speaker. An unclosed tag does not throw, but its line widths are measured in
+  the font it left behind.
+- **Content work already done:** the six wraps close their italic outside `BubbleContent`, and
+  `MoyoLightSpeechTest.WrappedLanguagesDrawBubblesTest` builds a bubble for every language with a wrap of its own.
+- **Wanted:** clear the context and push the default font and colour again before the second pass, as `DrawPass`
+  does. This is a client fix, so it goes upstream.

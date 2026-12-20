@@ -25847,7 +25847,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -32.5,-16.5
-- proto: ClosetWallBlack
+- proto: CabinetWallBlack
   entities:
   - uid: 3075
     components:
@@ -25855,7 +25855,7 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 12.5,5.5
-- proto: ClosetWallFireFilledRandom
+- proto: CabinetWallFireFilledRandom
   entities:
   - uid: 3076
     components:
@@ -25881,7 +25881,7 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -30.5,-28.5
-- proto: ClosetWallGreen
+- proto: CabinetWallGreen
   entities:
   - uid: 3078
     components:
@@ -25889,7 +25889,7 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 15.5,5.5
-- proto: ClosetWallGrey
+- proto: CabinetWallGrey
   entities:
   - uid: 3079
     components:
@@ -25897,7 +25897,7 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 9.5,11.5
-- proto: ClosetWallMixed
+- proto: CabinetWallMixed
   entities:
   - uid: 3080
     components:
@@ -25905,7 +25905,7 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 15.5,11.5
-- proto: ClosetWallWhite
+- proto: CabinetWallWhite
   entities:
   - uid: 3081
     components:

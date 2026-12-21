@@ -7188,7 +7188,7 @@ entities:
           - 2236
           - 2240
           - 2255
-- proto: CabinetWallGrey
+- proto: ClosetWallGrey
   entities:
   - uid: 2649
     components:

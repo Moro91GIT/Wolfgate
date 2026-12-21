@@ -39,7 +39,7 @@ app has the same career chips and switch (`WGContractFilters`, shared by both fo
 tooltip names the least standing rank that takes it, from the standing table.
 
 Depth inside a contract (`WGContractSystem.Depth.cs`, `WGContractSystem.Stages.cs`): a template may list `bonuses`
-(graded extras paid at hand-in), `twists` (one complication rolled in secret on accepting, paying extra if it fires; after one fires, the signer's next two contracts roll none),
+(graded extras paid at hand-in), `twists` (one complication rolled in secret on accepting, paying extra if it fires; after one fires, the crew's next three contracts roll none, whoever signs them),
 a `rival` buyer who pays more for its single delivery, set down at the rival's station, at a cost in the client's
 standing, and `clues` (a search circle that narrows with each sighting instead of a waypoint; the offer shows one as
 wide as the first). A drop-off ambush waits for crew coming in, not crew already aboard a station, and comes in
@@ -315,7 +315,8 @@ the carrier. The client joins the two through `WGContractInbox`.
 - **Group fights** (`Contracts/squadrons.yml`, text in `squadrons.ftl`): targets that come as a three-ship pack, a
   heavy ship with a screen of two, a blockade pair that holds its station (`platform`), wreckers, an armed freighter,
   Union deserters, a mercenary band, navy squadrons and a tier 5 warband, with a liner escort, a convoy escort through
-  a pack, a pack picket, a prize tow and a boarding. The ShipTactics module has them fight together. Staged ones
+  a pack, a pack picket, a prize tow and a boarding. The ShipTactics module has them fight together, each by its
+  crew's ship doctrine: a numob trait from its crew profile or the ship's own `traits` in `targets.yml`. Staged ones
   (`staged.yml`): a nest raid (download, then the pack), a blockade broken and relief delivered, and an MMC claim
   marked with buoys and held.
 - `WGContractRecovery` (Salvage): accepting loads a wreck from `wrecks` in open space, placed as bounties are, and puts
@@ -450,12 +451,14 @@ the carrier. The client joins the two through `WGContractInbox`.
 - [`Content.Server/_WG/Contracts/WGContractSystem.Contacts.cs`](WGContractSystem.Contacts.cs)
 - [`Content.Server/_WG/Contracts/WGContractSystem.Crew.cs`](WGContractSystem.Crew.cs)
 - [`Content.Server/_WG/Contracts/WGContractSystem.cs`](WGContractSystem.cs)
+- [`Content.Server/_WG/Contracts/WGContractSystem.DeadDrops.cs`](WGContractSystem.DeadDrops.cs)
 - [`Content.Server/_WG/Contracts/WGContractSystem.Depth.cs`](WGContractSystem.Depth.cs)
 - [`Content.Server/_WG/Contracts/WGContractSystem.Dispatch.cs`](WGContractSystem.Dispatch.cs)
 - [`Content.Server/_WG/Contracts/WGContractSystem.DropPods.cs`](WGContractSystem.DropPods.cs)
 - [`Content.Server/_WG/Contracts/WGContractSystem.Errands.cs`](WGContractSystem.Errands.cs)
 - [`Content.Server/_WG/Contracts/WGContractSystem.Evidence.cs`](WGContractSystem.Evidence.cs)
 - [`Content.Server/_WG/Contracts/WGContractSystem.Favours.cs`](WGContractSystem.Favours.cs)
+- [`Content.Server/_WG/Contracts/WGContractSystem.Fence.cs`](WGContractSystem.Fence.cs)
 - [`Content.Server/_WG/Contracts/WGContractSystem.Field.cs`](WGContractSystem.Field.cs)
 - [`Content.Server/_WG/Contracts/WGContractSystem.FollowUps.cs`](WGContractSystem.FollowUps.cs)
 - [`Content.Server/_WG/Contracts/WGContractSystem.Markers.cs`](WGContractSystem.Markers.cs)

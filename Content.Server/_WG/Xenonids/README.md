@@ -4,6 +4,7 @@ RMC-14's xenomorphs (`7fca80389a`), ported onto the RMCCore module. Xenos are pl
 `RMCXeno*` prototypes: they belong to a hive, spend plasma on abilities, heal on weeds, rest, evolve through
 castes, build in resin and talk to their hive with the radio prefix (`;` or `:`), which only hive members and ghosts
 hear. They keep Wolfgate's `Xeno` NPC faction and night vision. The spawn menu lists them under Xenonids.
+No caste can operate ship helms or gunnery consoles. Queens no longer have the Gut action.
 
 Hive construction, weed growth, planted eggs and deployable traps leave four tiles clear in every direction
 around each open cavern tile on both levels. SharedXenoWeedsSystem.BlocksCavernAccess checks the placement
@@ -49,9 +50,14 @@ The loop: drones plant weeds and order resin structures (walls, doors, nests, tu
 fruit), queens and carriers lay eggs, a facehugger infects a host, the incubated larva bursts out and joins the hive.
 Entry points: `XenoSystem`, `SharedXenoHiveSystem`, `XenoEvolutionSystem`, `SharedXenoParasiteSystem`,
 `SharedXenoWeedsSystem`, `XenoConstruction*`, `XenoEggSystem`, `XenoHiveChatSystem` and the client `XenoHudOverlay`.
-Charged spit coats mechs and vehicle frames for eight seconds. Repeated hits do not prolong the coating.
-A crew member outside can use Wipe off corrosive acid for two uninterrupted seconds.
-`SharedXenoAcidSystem.CoatMachine` also keeps contact acid from dissolving a mech outright.
+Charged spit, acid shotgun pellets, acid ball fragments, Praetorian spit, acid bombardment,
+sprays, traps, acid mines, acid slashes and area attacks can corrode exposed mechs, vehicle
+frames and destructible walls. Walls take two 36-point structural hits four seconds apart,
+subject to armour. Acid gas reaches the bordering wall faces. Ordinary spit
+keeps its direct damage. Neurotoxin and slowing spit do not corrode armour.
+`SharedXenoAcidSystem.CoatSurface` applies one eight-second coating. Repeated hits do not
+prolong it. A crew member outside can use Wipe off corrosive acid for two uninterrupted
+seconds. Deliberate contact acid can still melt a wall and never dissolves a chassis outright.
 
 A hive works on planet terrain like on a station: weeds, resin, nodes, eggs, tunnels and burrows go on any solid ground tile,
 stay when their chunk unloads, and stay on their layer (a tunnel or burrow never reaches the cavern below). Water, lava, liquid
@@ -133,7 +139,7 @@ the strongest nearby bonus to health and plasma, up to 1.5 times beside a core o
 fading over 12 or 8 tiles respectively. A heart with a hive only helps its own xenos.
 
 A dead xeno (`WGXenoSpoilsSystem`) is either butchered with a knife for chitin (two per tier, twelve and two jars of
-jelly for a queen or king) or dissected with a scalpel (Dissect verb) for a heart specimen. A research server takes the
+jelly for a queen or king) or dissected with a scalpel, medical multitool or other slicing tool (Dissect verb) for a heart specimen. A research server takes the
 heart (`WGXenoHeartSystem`) as 20,000, 40,000, 70,000 or 150,000 points for tier 1, 2, 3 or a queen or king, and half
 as much as the last for each heart of a caste its ship's servers have already had this round (`WGXenoHeartLogComponent`,
 kept on the grid). Dissecting removes the butchering, and butchering leaves
@@ -388,7 +394,6 @@ MIT code, Copyright (c) 2023-2026 RMC-14. Defender crest by SabreML based on ale
 - [`Content.Shared/_WG/Xenonids/Collision/StunFriendlyXenoOnStepComponent.cs`](../../../Content.Shared/_WG/Xenonids/Collision/StunFriendlyXenoOnStepComponent.cs)
 - [`Content.Shared/_WG/Xenonids/Collision/StunHostilesOnStepComponent.cs`](../../../Content.Shared/_WG/Xenonids/Collision/StunHostilesOnStepComponent.cs)
 - [`Content.Shared/_WG/Xenonids/Collision/XenoCollisionSystem.cs`](../../../Content.Shared/_WG/Xenonids/Collision/XenoCollisionSystem.cs)
-- [`Content.Shared/_WG/Xenonids/ConsoleUse/XenoConsoleUserComponent.cs`](../../../Content.Shared/_WG/Xenonids/ConsoleUse/XenoConsoleUserComponent.cs)
 - [`Content.Shared/_WG/Xenonids/Construction/AcidPillar/AcidPillarComponent.cs`](../../../Content.Shared/_WG/Xenonids/Construction/AcidPillar/AcidPillarComponent.cs)
 - [`Content.Shared/_WG/Xenonids/Construction/AcidPillar/AcidPillarSystem.cs`](../../../Content.Shared/_WG/Xenonids/Construction/AcidPillar/AcidPillarSystem.cs)
 - [`Content.Shared/_WG/Xenonids/Construction/BlockXenoConstructionComponent.cs`](../../../Content.Shared/_WG/Xenonids/Construction/BlockXenoConstructionComponent.cs)
@@ -681,11 +686,6 @@ MIT code, Copyright (c) 2023-2026 RMC-14. Defender crest by SabreML based on ale
 - [`Content.Shared/_WG/Xenonids/GasToggle/XenoGasToggleActionEvent.cs`](../../../Content.Shared/_WG/Xenonids/GasToggle/XenoGasToggleActionEvent.cs)
 - [`Content.Shared/_WG/Xenonids/GasToggle/XenoGasToggleComponent.cs`](../../../Content.Shared/_WG/Xenonids/GasToggle/XenoGasToggleComponent.cs)
 - [`Content.Shared/_WG/Xenonids/GasToggle/XenoGasToggleSystem.cs`](../../../Content.Shared/_WG/Xenonids/GasToggle/XenoGasToggleSystem.cs)
-- [`Content.Shared/_WG/Xenonids/Gut/SharedXenoGutSystem.cs`](../../../Content.Shared/_WG/Xenonids/Gut/SharedXenoGutSystem.cs)
-- [`Content.Shared/_WG/Xenonids/Gut/XenoGutActionEvent.cs`](../../../Content.Shared/_WG/Xenonids/Gut/XenoGutActionEvent.cs)
-- [`Content.Shared/_WG/Xenonids/Gut/XenoGutAttemptEvent.cs`](../../../Content.Shared/_WG/Xenonids/Gut/XenoGutAttemptEvent.cs)
-- [`Content.Shared/_WG/Xenonids/Gut/XenoGutComponent.cs`](../../../Content.Shared/_WG/Xenonids/Gut/XenoGutComponent.cs)
-- [`Content.Shared/_WG/Xenonids/Gut/XenoGutDoAfterEvent.cs`](../../../Content.Shared/_WG/Xenonids/Gut/XenoGutDoAfterEvent.cs)
 - [`Content.Shared/_WG/Xenonids/Headbite/XenoHeadbiteActionEvent.cs`](../../../Content.Shared/_WG/Xenonids/Headbite/XenoHeadbiteActionEvent.cs)
 - [`Content.Shared/_WG/Xenonids/Headbite/XenoHeadbiteComponent.cs`](../../../Content.Shared/_WG/Xenonids/Headbite/XenoHeadbiteComponent.cs)
 - [`Content.Shared/_WG/Xenonids/Headbite/XenoHeadbiteDoAfterEvent.cs`](../../../Content.Shared/_WG/Xenonids/Headbite/XenoHeadbiteDoAfterEvent.cs)
@@ -1108,7 +1108,6 @@ MIT code, Copyright (c) 2023-2026 RMC-14. Defender crest by SabreML based on ale
 - [`Content.Shared/_WG/Xenonids/XenoLightComponent.cs`](../../../Content.Shared/_WG/Xenonids/XenoLightComponent.cs)
 - [`Content.Shared/_WG/Xenonids/XenoRegenComponent.cs`](../../../Content.Shared/_WG/Xenonids/XenoRegenComponent.cs)
 - [`Content.Shared/_WG/Xenonids/XenoStateVisualsComponent.cs`](../../../Content.Shared/_WG/Xenonids/XenoStateVisualsComponent.cs)
-- [`Content.Shared/_WG/Xenonids/XenoSystem.ConsoleUse.cs`](../../../Content.Shared/_WG/Xenonids/XenoSystem.ConsoleUse.cs)
 - [`Content.Shared/_WG/Xenonids/XenoSystem.cs`](../../../Content.Shared/_WG/Xenonids/XenoSystem.cs)
 - [`Content.Shared/_WG/Xenonids/XenoSystem.HiveVsHive.cs`](../../../Content.Shared/_WG/Xenonids/XenoSystem.HiveVsHive.cs)
 - [`Content.Shared/_WG/Xenonids/XenoSystem.Visuals.cs`](../../../Content.Shared/_WG/Xenonids/XenoSystem.Visuals.cs)
@@ -1869,6 +1868,7 @@ MIT code, Copyright (c) 2023-2026 RMC-14. Defender crest by SabreML based on ale
   - a swing that met only wild xenos sounds like a miss
 - [`Content.Shared/Weapons/Ranged/Components/TargetedProjectileComponent.cs`](../../../Content.Shared/Weapons/Ranged/Components/TargetedProjectileComponent.cs): the xeno projectile system sets the target of its shots
 - [`Resources/keybinds.yml`](../../../Resources/keybinds.yml): RMC's xeno wide swing, xeno rest and resist keys
+- [`Resources/migration.yml`](../../../Resources/migration.yml): Retire the queen's Gut action.
 - [`Resources/Prototypes/_Mono/ai_factions.yml`](../../../Resources/Prototypes/_Mono/ai_factions.yml): station turrets shoot xenos
 - [`Resources/Prototypes/_Mono/Entities/Objects/Devices/nuke.yml`](../../../Resources/Prototypes/_Mono/Entities/Objects/Devices/nuke.yml): a xeno's acid can't melt a nuke
 - [`Resources/Prototypes/_Mono/Entities/Structures/Machines/shield_generator.yml`](../../../Resources/Prototypes/_Mono/Entities/Structures/Machines/shield_generator.yml): the biodome excites xenonid DNA too

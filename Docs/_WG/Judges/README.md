@@ -17,9 +17,6 @@ CASC Lightning or Hornet at the Frontier Staff Shipyard. The Roswell and Petra s
 
 ## Non-modular edits
 
-- [`Resources/Audio/_Goobstation/Weapons/Effects/nanotrasenenergyhum.ogg`](../../../Resources/Audio/_Goobstation/Weapons/Effects/nanotrasenenergyhum.ogg): Sounds for BSO weapons
-- [`Resources/Audio/_Goobstation/Weapons/Effects/nanotrasenenergyoff.ogg`](../../../Resources/Audio/_Goobstation/Weapons/Effects/nanotrasenenergyoff.ogg): Sounds for BSO weapons
-- [`Resources/Audio/_Goobstation/Weapons/Effects/nanotrasenenergyon.ogg`](../../../Resources/Audio/_Goobstation/Weapons/Effects/nanotrasenenergyon.ogg): Sounds for BSO weapons
 - [`Resources/Prototypes/_Goobstation/Entities/Shields/shields.yml`](../../../Resources/Prototypes/_Goobstation/Entities/Shields/shields.yml)
   - Port of Blueshield Shield for Judges.
   - use the registered toggle visuals component
@@ -56,7 +53,5 @@ CASC Lightning or Hornet at the Frontier Staff Shipyard. The Roswell and Petra s
 - [`Resources/Prototypes/Recipes/Lathes/Packs/security.yml`](../../../Resources/Prototypes/Recipes/Lathes/Packs/security.yml)
   - judges can print jetpacks
   - Judge gear improvements. Craftable suits, weapons.
-- [`Resources/Textures/_Goobstation/Objects/Shields/blueshieldshield.rsi/`](../../../Resources/Textures/_Goobstation/Objects/Shields/blueshieldshield.rsi/): Port of Goobstation BSO shield
-- [`Resources/Textures/_Goobstation/Objects/Weapons/Melee/blueshield_mace.rsi/`](../../../Resources/Textures/_Goobstation/Objects/Weapons/Melee/blueshield_mace.rsi/): Port of Goobstation BSO mace
 
 <!-- WOLFGATE-GENERATED END -->

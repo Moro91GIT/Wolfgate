@@ -524,7 +524,7 @@ The chief engineer's white and green ensembles and the chief medical officer's e
   - Adjusted offset to match the new resprited locker sprite.
   - rename the N2 wall cabinet prototype
   - rename the mixed-gas wall cabinet prototype
-  - move the maintenance and fire cabinets to the NF wall-locker sprites
+  - move the maintenance and fire cabinets to the NF wall-locker sprites for consistency with the other cabinets.
 - [`Resources/Prototypes/_NF/Entities/Structures/Storage/Closets/wall_lockers_department.yml`](../../../Resources/Prototypes/_NF/Entities/Structures/Storage/Closets/wall_lockers_department.yml)
   - Changed shader to unshaded to make the locker's lock glow in the dark.
   - Added a new state to show the lock's light when open to facilitate showing the locker in low light conditions.

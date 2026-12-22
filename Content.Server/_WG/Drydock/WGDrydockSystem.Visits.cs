@@ -53,4 +53,11 @@ public sealed partial class WGDrydockSystem
         // Some factions are named by a string's ID and some by the name itself.
         return Loc.TryGetString(company.Name, out var name) ? name : company.Name;
     }
+
+    /// <summary>The faction a ship flies for, or null.</summary>
+    private string? ShipFaction(EntityUid ship)
+    {
+        var faction = CompOrNull<CompanyComponent>(ship)?.CompanyName.Id;
+        return string.IsNullOrEmpty(faction) || faction == "None" ? null : faction;
+    }
 }

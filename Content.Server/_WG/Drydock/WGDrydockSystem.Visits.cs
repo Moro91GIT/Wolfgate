@@ -4,12 +4,16 @@ using Content.Shared._NF.Shipyard.Components;
 using Content.Shared._WG.Drydock;
 using Content.Shared.Ghost;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._WG.Drydock;
 
 /// <summary>Whose ship a berth holds and how long it has been empty, so nobody breaks up a parked ship by mistake.</summary>
 public sealed partial class WGDrydockSystem
 {
+    /// <summary>Company of a player or ship with no faction.</summary>
+    private static readonly ProtoId<CompanyPrototype> NoFaction = "None";
+
     /// <summary>How often the grids players are aboard are noted.</summary>
     private static readonly TimeSpan VisitInterval = TimeSpan.FromSeconds(5);
 
@@ -47,7 +51,8 @@ public sealed partial class WGDrydockSystem
         if (HasComp<ShuttleDeedComponent>(ship) || HasComp<ShipOwnershipComponent>(ship))
             return Loc.GetString("drydock-ui-owner-player");
 
-        if (ShipFaction(ship) is not { } faction || !_prototype.TryIndex<CompanyPrototype>(faction, out var company))
+        var faction = CompOrNull<CompanyComponent>(ship)?.CompanyName.Id;
+        if (string.IsNullOrEmpty(faction) || faction == "None" || !_prototype.TryIndex<CompanyPrototype>(faction, out var company))
             return Loc.GetString("drydock-ui-owner-none");
 
         // Some factions are named by a string's ID and some by the name itself.
@@ -58,6 +63,6 @@ public sealed partial class WGDrydockSystem
     private string? ShipFaction(EntityUid ship)
     {
         var faction = CompOrNull<CompanyComponent>(ship)?.CompanyName.Id;
-        return string.IsNullOrEmpty(faction) || faction == "None" ? null : faction;
+        return string.IsNullOrEmpty(faction) || faction == NoFaction ? null : faction;
     }
 }

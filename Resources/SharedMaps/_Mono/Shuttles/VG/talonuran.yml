@@ -944,7 +944,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 0.5,5.5
-      parent: 1
 - proto: CabinetWall
   entities:
   - uid: 107

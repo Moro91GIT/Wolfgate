@@ -28686,7 +28686,7 @@ entities:
     - type: Transform
       pos: -20.5,17.5
       parent: 1
-- proto: NFPrisonerCabinetWallOrangeFilled
+- proto: NFPrisonerClosetWallOrangeFilled
   entities:
   - uid: 4205
     components:

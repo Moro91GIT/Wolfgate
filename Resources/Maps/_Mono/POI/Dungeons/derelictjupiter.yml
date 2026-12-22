@@ -16022,7 +16022,7 @@ entities:
     - type: Transform
       pos: 11.535592,11.586097
       parent: 1
-- proto: NFPrisonerCabinetWallOrangeFilled
+- proto: NFPrisonerClosetWallOrangeFilled
   entities:
   - uid: 4205
     components:

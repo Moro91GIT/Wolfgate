@@ -6833,7 +6833,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 1.5,11.5
-- proto: NFPrisonerCabinetWallOrangeFilled
+- proto: NFPrisonerClosetWallOrangeFilled
   entities:
   - uid: 840
     components:

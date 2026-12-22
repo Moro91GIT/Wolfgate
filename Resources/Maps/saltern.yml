@@ -26720,7 +26720,7 @@ entities:
           showEnts: False
           occludes: True
           ent: null
-- proto: CabinetWallEmergency
+- proto: CabinetWallO2
   entities:
   - uid: 9865
     components:

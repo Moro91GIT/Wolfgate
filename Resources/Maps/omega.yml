@@ -32809,7 +32809,7 @@ entities:
         - 0
         - 0
         - 0
-- proto: CabinetWallAtmospherics
+- proto: ClosetWallAtmospherics
   entities:
   - uid: 9554
     components:

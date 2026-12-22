@@ -812,6 +812,8 @@ ClothingNeckMantleCE: ClothingNeckMantleWhiteCE
 
 # WOLFGATE(Resprites) START: migrate renamed wall cabinet prototypes
 ClosetWall: CabinetWall
+ClosetWallEmergency: CabinetWallO2
+ClosetWallEmergencyFilledRandom: CabinetWallO2FilledRandom
 ClosetWallFire: CabinetWallFire
 ClosetWallFireFilledRandom: CabinetWallFireFilledRandom
 ClosetWallMaintenanceFilledRandom: CabinetWallMaintenanceFilledRandom

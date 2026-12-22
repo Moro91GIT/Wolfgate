@@ -24017,7 +24017,7 @@ entities:
           - 3288
           showEnts: False
           occludes: True
-- proto: CabinetWallAtmospherics
+- proto: ClosetWallAtmospherics
   entities:
   - uid: 3289
     components:
@@ -24144,7 +24144,7 @@ entities:
           - 3333
           showEnts: False
           occludes: True
-- proto: CabinetWallBlue
+- proto: ClosetWallBlue
   entities:
   - uid: 3339
     components:

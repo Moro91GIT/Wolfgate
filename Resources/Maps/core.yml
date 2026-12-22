@@ -60593,7 +60593,7 @@ entities:
     - type: Transform
       pos: -13.5,-18.5
       parent: 2
-- proto: CabinetWallEmergency
+- proto: CabinetWallO2
   entities:
   - uid: 3578
     components:

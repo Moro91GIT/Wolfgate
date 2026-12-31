@@ -14,9 +14,7 @@ The held and worn among pequeño is uncoloured, as upstream.
 
 ## Files
 
-### Integration tests
-
-- [`Content.IntegrationTests/Tests/_WG/ToySprites/WornLayerArtTest.cs`](../../../Content.IntegrationTests/Tests/_WG/ToySprites/WornLayerArtTest.cs)
+None.
 
 ## Non-modular edits
 

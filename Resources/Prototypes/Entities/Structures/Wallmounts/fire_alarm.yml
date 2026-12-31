@@ -83,7 +83,7 @@
       shader: unshaded
     - state: fire_off
       map: ["fireAlarmState"]
-      shader: unshaded
+      shader: unshaded # WOLFGATE: keep the alarm state visible in low light
     - state: fire_b2
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
   - type: Transform

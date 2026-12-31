@@ -50,7 +50,6 @@ sweep every two seconds for thrusters built or consoles installed afterwards.
 
 ### Integration tests
 
-- [`Content.IntegrationTests/Tests/_WG/PlanetExpeditions/ExpeditionPayTest.cs`](../../../Content.IntegrationTests/Tests/_WG/PlanetExpeditions/ExpeditionPayTest.cs)
 - [`Content.IntegrationTests/Tests/_WG/PlanetExpeditions/ExpeditionShipThrusterTest.cs`](../../../Content.IntegrationTests/Tests/_WG/PlanetExpeditions/ExpeditionShipThrusterTest.cs)
 - [`Content.IntegrationTests/Tests/_WG/PlanetExpeditions/PlanetExpeditionTest.cs`](../../../Content.IntegrationTests/Tests/_WG/PlanetExpeditions/PlanetExpeditionTest.cs)
 

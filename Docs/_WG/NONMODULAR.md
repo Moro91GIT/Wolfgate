@@ -879,8 +879,21 @@ Only files under the Starlight License or MPL-2.0 must mark every edit, so for o
 - [`Resources/Prototypes/Entities/Structures/Machines/smartfridge.yml`](../../Resources/Prototypes/Entities/Structures/Machines/smartfridge.yml): taking it apart deleted everything inside
 - [`Resources/Prototypes/Entities/Structures/Specific/Atmospherics/vox.yml`](../../Resources/Prototypes/Entities/Structures/Specific/Atmospherics/vox.yml): a gas missing from this list crashed the air alarm UI
 - [`Resources/Prototypes/Entities/Structures/Wallmounts/air_alarm.yml`](../../Resources/Prototypes/Entities/Structures/Wallmounts/air_alarm.yml)
+  - describe the alarm's function
+  - use the resprited monitor indicator layer
   - this sprite's alarm1 is amber and alarm2 red, the other way round from upstream's
+  - apply the power state to the indicator
+  - align the alarm with the monitor sprite
+  - draw the monitor casing behind the indicator
+  - bind the indicator to the visualizer
+  - clarify the assembly's state
+  - align the assembly with the monitor sprite
   - the xeno sprite keeps upstream's colours, alarm1 red and alarm2 amber
+- [`Resources/Prototypes/Entities/Structures/Wallmounts/fire_alarm.yml`](../../Resources/Prototypes/Entities/Structures/Wallmounts/fire_alarm.yml)
+  - clarify the alarm's use
+  - clarify the assembly's state
+  - show the current alert level on the resprited alarm
+  - keep the alert level visible in low light
 - [`Resources/Prototypes/GameRules/pests.yml`](../../Resources/Prototypes/GameRules/pests.yml)
   - pest events were crowding out the rest of the table (was 6)
   - each pest event at most once per 90 minutes

@@ -1,7 +1,7 @@
 - type: entity
   id: FireAlarm
   name: fire alarm
-  description: An emergency fire alarm button, used to manually trigger the alarm when necessary.
+  description: An emergency fire alarm button, used to manually trigger the alarm when necessary. # WOLFGATE: clarify the alarm's use
   components:
   # WOLFGATE(ShipRepair): a drydock or repair tool rebuilds it
   - type: ShipRepairable
@@ -125,7 +125,7 @@
 - type: entity
   id: FireAlarmAssembly
   name: fire alarm assembly
-  description: A fire alarm assembly set. This one appears to be missing some electronics.
+  description: A fire alarm assembly set. This one appears to be missing some electronics. # WOLFGATE: clarify the assembly's state
   components:
   - type: WallMount
   - type: Clickable
@@ -163,9 +163,9 @@
     layers:
     - state: fire0
       map: ["fireAlarmBase"]
-    - state: fire_0
+    - state: fire_0 # WOLFGATE: show the current alert level on the resprited alarm
       map: ["enum.AlertLevelDisplay.Layer"]
-      shader: unshaded
+      shader: unshaded # WOLFGATE: keep the alert level visible in low light
     - state: fire_off
       map: ["fireAlarmState"]
       shader: unshaded

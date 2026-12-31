@@ -8,14 +8,16 @@
   },
   "states": [
     {
-      "name": "icon"
+      "name": "icon",
+      "directions": 4
     },
     {
-      "name": "printing", 
+      "name": "printing",
       "delays": [[0.25, 0.25, 0.25, 0.25]]
     },
     {
-      "name": "unshaded"
+      "name": "unshaded",
+      "directions": 4
     }
   ]
 }

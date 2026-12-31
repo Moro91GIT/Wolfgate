@@ -140,10 +140,17 @@ submodule's own stashes and branches live inside it: remove that one by hand.
 
 - [`Tools/_WG/DevCycle/ci_failures.py`](../../../Tools/_WG/DevCycle/ci_failures.py)
 - [`Tools/_WG/DevCycle/preflight.py`](../../../Tools/_WG/DevCycle/preflight.py)
+- [`Tools/_WG/DevCycle/test_git_hooks.py`](../../../Tools/_WG/DevCycle/test_git_hooks.py)
 - [`Tools/_WG/DevCycle/worktrees.py`](../../../Tools/_WG/DevCycle/worktrees.py)
 
 ## Non-modular edits
 
-None.
+- [`.gitattributes`](../../../.gitattributes): bash can't read a hook with Windows line endings
+- [`.github/workflows/wg-modules.yml`](../../../.github/workflows/wg-modules.yml): tests for the pre-push hook and the script that installs the hooks
+- [`BuildChecker/git_helper.py`](../../../BuildChecker/git_helper.py)
+  - works in a git worktree, keeps hooks that aren't ours, and installs pre-push only on request
+  - --pre-push installs that hook alone and leaves the submodules as they are
+  - the checkout hook also runs in worktrees that leave the engine out on purpose
+- [`BuildChecker/hooks/pre-push`](../../../BuildChecker/hooks/pre-push): runs preflight.py before a push and stops the push when a check fails; git push --no-verify skips it
 
 <!-- WOLFGATE-GENERATED END -->

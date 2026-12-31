@@ -17,6 +17,7 @@ Contributor policies that go beyond the code rules in [`AGENTS.md`](../../../AGE
 ### Docs
 
 - [`Docs/_WG/Contributing/AI_POLICY.md`](AI_POLICY.md)
+- [`Docs/_WG/Contributing/GETTING_STARTED_WITH_AI.md`](GETTING_STARTED_WITH_AI.md)
 
 ## Non-modular edits
 

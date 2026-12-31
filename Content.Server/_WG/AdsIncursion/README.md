@@ -132,6 +132,8 @@ challenge [q r] | dreadnought | pause | resume | clear`, and see every campaign 
 - [`Content.Server/_WG/AdsIncursion/Systems/WGAdsCampaignSystem.Spread.cs`](Systems/WGAdsCampaignSystem.Spread.cs)
 - [`Content.Server/_WG/AdsIncursion/Systems/WGAdsCampaignSystem.Sweeps.cs`](Systems/WGAdsCampaignSystem.Sweeps.cs)
 - [`Content.Server/_WG/AdsIncursion/Systems/WGAdsCampaignSystem.Threat.cs`](Systems/WGAdsCampaignSystem.Threat.cs)
+- [`Content.Server/_WG/AdsIncursion/Systems/WGAdsThreatScanSystem.cs`](Systems/WGAdsThreatScanSystem.cs)
+- [`Content.Server/_WG/AdsIncursion/Systems/WGEncounterInterrogationSystem.Ads.cs`](Systems/WGEncounterInterrogationSystem.Ads.cs)
 
 ### Shared
 
@@ -167,6 +169,7 @@ challenge [q r] | dreadnought | pause | resume | clear`, and see every campaign 
 - [`Resources/Prototypes/_WG/AdsIncursion/profiles.yml`](../../../Resources/Prototypes/_WG/AdsIncursion/profiles.yml)
 - [`Resources/Prototypes/_WG/AdsIncursion/speech_verbs.yml`](../../../Resources/Prototypes/_WG/AdsIncursion/speech_verbs.yml)
 - [`Resources/Prototypes/_WG/AdsIncursion/standing.yml`](../../../Resources/Prototypes/_WG/AdsIncursion/standing.yml)
+- [`Resources/Prototypes/_WG/AdsIncursion/turrets.yml`](../../../Resources/Prototypes/_WG/AdsIncursion/turrets.yml)
 - [`Resources/Prototypes/_WG/AdsIncursion/vessels.yml`](../../../Resources/Prototypes/_WG/AdsIncursion/vessels.yml)
 
 ### Localization

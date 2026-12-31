@@ -1,7 +1,7 @@
 - type: entity
   id: FireAlarm
   name: fire alarm
-  description: A fire alarm. Spicy!
+  description: An emergency fire alarm button, used to manually trigger the alarm when necessary.
   components:
   # WOLFGATE(ShipRepair): a drydock or repair tool rebuilds it
   - type: ShipRepairable
@@ -125,7 +125,7 @@
 - type: entity
   id: FireAlarmAssembly
   name: fire alarm assembly
-  description: A fire alarm assembly. Very mild.
+  description: A fire alarm assembly set. This one appears to be missing some electronics.
   components:
   - type: WallMount
   - type: Clickable

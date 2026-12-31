@@ -93,7 +93,6 @@
         - MeleeWeapon
         - Blocking
         - CartridgeAmmo
-        - HitscanAmmo # DEW cartridges; their guns come with one in the chamber
         - BallisticAmmoProvider
       blacklist:
         components:

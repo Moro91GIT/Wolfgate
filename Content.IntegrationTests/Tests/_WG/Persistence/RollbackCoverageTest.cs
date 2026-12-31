@@ -1,7 +1,6 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
-using Content.Server._WG.SideServer;
 using Content.Server.Database;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,7 +19,7 @@ public sealed class RollbackCoverageTest
         "profile_component", "profile_item", "wayfarer_safety_deposit_box", "wayfarer_safety_deposit_box_item",
         "wolfgate_bank_ledger", "wolfgate_character_faction", "wolfgate_company", "wolfgate_company_ledger",
         "wolfgate_company_licence", "wolfgate_company_member", "wolfgate_company_rank", "wolfgate_contract_standing",
-        "wolfgate_contract_story", "wolfgate_side_mail", "wolfgate_side_total", "wolfgate_side_wallet",
+        "wolfgate_contract_story",
     };
 
     /// <summary>Tables a rollback doesn't touch, by reason.</summary>
@@ -34,9 +33,6 @@ public sealed class RollbackCoverageTest
         "uploaded_resource_log", "whitelist", "wolfgate_admin_observer", "wolfgate_ahelp_message",
         "wolfgate_ahelp_ticket", "wolfgate_body_rig_sharing_ban", "wolfgate_company_notice",
         "wolfgate_player_position",
-
-        // Which servers share the database and who holds each account. Out of date the moment a server stops.
-        "wolfgate_account_lease", "wolfgate_side_server",
 
         // Counts of what weapons did in fights. No row belongs to a player or says who fought.
         "wolfgate_balance_fight",
@@ -85,25 +81,6 @@ public sealed class RollbackCoverageTest
     };
 
     private const string Help = "See Docs/_WG/Persistence/README.md: a rollback has to put it back, or there has to be a reason not to.";
-
-    /// <summary>
-    /// Everything a rollback puts back is of value, so a side server (_WG/SideServer) either refuses to write it or it is
-    /// money it may write. Fails for a new table or column of value until somebody decided which.
-    /// </summary>
-    [Test]
-    public void ASideServerKnowsWhatItMayNotWrite()
-    {
-        var value = RolledBack.Concat(Mixed.SelectMany(table => table.Value.RolledBack.Select(column => $"{table.Key}.{column}")));
-        var decided = WGSideWriteGuard.Refused
-            .Concat(WGSideWriteGuard.RefusedColumns.SelectMany(table => table.Value.Select(column => $"{table.Key}.{column}")))
-            .Concat(WGSideWriteGuard.Allowed)
-            .ToList();
-        Assert.Multiple(() =>
-        {
-            Assert.That(decided, Is.EquivalentTo(value), "WGSideWriteGuard has to list it under Refused or RefusedColumns, or under Allowed with a reason.");
-            Assert.That(decided, Is.Unique);
-        });
-    }
 
     [Test]
     public void EverythingKeptBetweenRoundsIsAccountedFor()

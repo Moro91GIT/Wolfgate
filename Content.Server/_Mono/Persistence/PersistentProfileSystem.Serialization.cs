@@ -13,7 +13,6 @@ public sealed partial class PersistentProfileSystem
     [Dependency] private IComponentFactory _componentFactory = default!;
     [Dependency] private ISerializationManager _serialization = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
-    [Dependency] private Content.Server._WG.SideServer.WGSideServerManager _wgSide = default!; // WOLFGATE(SideServer)
 
     private static DataNode Parse(string data)
     {
@@ -26,11 +25,6 @@ public sealed partial class PersistentProfileSystem
         HumanoidCharacterProfile profile,
         ICommonSession? session)
     {
-        // WOLFGATE(SideServer) START: what is handed out here couldn't be taken out of storage, and would be there twice
-        if (_wgSide.IsSide)
-            return;
-        // WOLFGATE END
-
         var components = LoadComponents(uid, profile.Components);
         var items = LoadItems(uid, profile.Items);
         if (session == null ||

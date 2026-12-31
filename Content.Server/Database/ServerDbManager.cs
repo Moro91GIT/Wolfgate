@@ -1384,7 +1384,6 @@ namespace Content.Server.Database
             Logger.DebugS("db.manager", $"Using Postgres \"{host}:{port}/{db}\"");
 
             builder.UseNpgsql(connectionString);
-            WGAddSideGuard(builder); // WOLFGATE(SideServer): a side server can't write what is the main server's
             SetupLogging(builder);
             return (builder.Options, connectionString);
         }
@@ -1422,7 +1421,6 @@ namespace Content.Server.Database
             {
                 var builder = new DbContextOptionsBuilder<SqliteServerDbContext>();
                 builder.UseSqlite(getConnection());
-                WGAddSideGuard(builder); // WOLFGATE(SideServer): a side server can't write what is the main server's
                 SetupLogging(builder);
                 return builder.Options;
             };

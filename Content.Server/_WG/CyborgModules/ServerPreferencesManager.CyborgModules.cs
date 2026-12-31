@@ -45,8 +45,7 @@ public sealed partial class ServerPreferencesManager
         HumanoidCharacterProfile? stored,
         List<WgAugmentCharge> charges)
     {
-        // A side server can't take the module away, so it doesn't pay for it.
-        if (_wgSide.IsSide || stored == null || profile.CyborgModuleSales.Count == 0)
+        if (stored == null || profile.CyborgModuleSales.Count == 0)
             return stored;
 
         var modules = _entityManager.System<WGCyborgModuleSystem>();
@@ -83,9 +82,6 @@ public sealed partial class ServerPreferencesManager
         HumanoidCharacterProfile? stored,
         List<WgAugmentCharge> charges)
     {
-        if (_wgSide.IsSide)
-            return sent.CyborgModuleOrder.Count > 0 || sent.CyborgModuleSales.Count > 0;
-
         var held = _entityManager.System<BankSystem>().ViperHold(userId, character);
         var owned = stored?.CyborgModules.ToList() ?? new();
         var free = stored?.CyborgModulesFree.ToList() ?? new();
@@ -128,9 +124,6 @@ public sealed partial class ServerPreferencesManager
         int slot,
         Func<HumanoidCharacterProfile, HumanoidCharacterProfile?> edit)
     {
-        if (_wgSide.IsSide)
-            return WGCyborgModuleSave.Unchanged;
-
         try
         {
             await WaitForViperPayment(user);
@@ -138,7 +131,7 @@ public sealed partial class ServerPreferencesManager
                 return await EditCachedModules(user, slot, data, edit);
 
             // A stored profile stays as it was if the save fails, so there is nothing to take back.
-            if (!await EditHardware(user, slot, edit))
+            if (!await EditProfile(user, slot, edit))
                 return WGCyborgModuleSave.Unchanged;
 
             ResendPreferences(user);

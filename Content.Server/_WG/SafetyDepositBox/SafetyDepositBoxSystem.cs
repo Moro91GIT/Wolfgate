@@ -1,4 +1,3 @@
-using System.Linq;
 using System.Threading.Tasks;
 using Content.Server._Mono.MonoCoins;
 using Content.Server.Administration.Logs;
@@ -57,7 +56,6 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
     [Dependency] private MonoCoinsManager _coinBase = default!; // I had to.
     [Dependency] private ISharedPlayerManager _playerManager = default!;
     [Dependency] private WGShipServiceSystem _shipServices = default!;
-    [Dependency] private Content.Server._WG.SideServer.WGSideServerManager _side = default!;
 
     private readonly HashSet<Guid> _pendingBoxes = new();
 
@@ -178,18 +176,10 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
 
     /// <summary>
     /// True, with a popup and the deny sound, when the console's commanded ship turns the barred away: no new box, and
-    /// a box they own stays put, neither taken out, reclaimed nor stored, until they are taken off the list. A side
-    /// server turns everybody away.
+    /// a box they own stays put, neither taken out, reclaimed nor stored, until they are taken off the list.
     /// </summary>
     private bool Refused(Entity<SafetyDepositConsoleComponent>? console, EntityUid player)
     {
-        if (_side.IsSide)
-        {
-            ConsolePopup(player, Loc.GetString("wg-side-only-main"));
-            PlayDenySound(console);
-            return true;
-        }
-
         if (console is not { } at || !_shipServices.Refuses(at, player, out var refusal))
             return false;
 
@@ -428,14 +418,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         StorageComponent storageComp)
     {
         var entityDataList = new List<string>();
-        var handedBack = new List<string>();
-        if (EjectNestedRefused(player, boxEntity, storageComp, handedBack) is { } stuck)
-        {
-            // Something the box refuses can't be taken out, so it isn't stored with that in it.
-            ConsolePopup(player, Loc.GetString("safety-deposit-console-error-save-item", ("item", stuck)));
-            PlayDenySound(console);
-            return;
-        }
+        var nestedRefused = EjectNestedRefused(player, boxEntity, storageComp);
 
         Log.Info($"DepositBoxAsync: Box has {storageComp.Container.ContainedEntities.Count} items");
 
@@ -516,7 +499,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         // Delete the physical box
         QueueDel(boxEntity);
 
-        ConsolePopup(player, DepositPopup(handedBack));
+        ConsolePopup(player, DepositPopup(nestedRefused));
         PlayConfirmSound(console);
 
         _adminLogger.Add(LogType.Action, LogImpact.Medium,
@@ -715,7 +698,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
             var boxEntity = SpawnAttachedTo(box.ProtoId, coordinates);
             var loaded = new List<EntityUid>();
             var taken = new List<int>();
-            var refused = new List<EntityUid>();
+            List<EntityUid> refused;
             int failed;
 
             try
@@ -739,12 +722,12 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
                     throw new InvalidOperationException($"{ToPrettyString(boxEntity)} has no storage.");
 
                 failed = LoadStoredItems(box, loaded, taken);
-                PutBackStoredItems(boxEntity, storageComp, loaded, refused);
+                refused = PutBackStoredItems(boxEntity, storageComp, loaded);
                 _transform.DetachEntity(boxEntity, Transform(boxEntity));
 
                 if (!await _dbManager.WithdrawSafetyDepositBoxItems(boxId, taken, _gameTicker.RoundId))
                 {
-                    DiscardWithdrawal(boxEntity, loaded.Concat(refused));
+                    DiscardWithdrawal(boxEntity, loaded);
                     ConsolePopup(player, Loc.GetString("safety-deposit-console-error-already-withdrawn"));
                     PlayDenySound(console);
                     return;
@@ -753,7 +736,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
             catch (Exception ex)
             {
                 Log.Error($"Failed to withdraw safety deposit box {boxId}: {ex}");
-                DiscardWithdrawal(boxEntity, loaded.Concat(refused));
+                DiscardWithdrawal(boxEntity, loaded);
                 ConsolePopup(player, Loc.GetString("safety-deposit-console-error-transaction-failed"));
                 PlayDenySound(console);
                 return;
@@ -775,7 +758,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
 
             var held = GiveBox(player, boxEntity);
 
-            ConsolePopup(player, BoxPopup(WithdrawPopup(refused, failed), held));
+            ConsolePopup(player, BoxPopup(WithdrawPopup(refused.Count, failed), held));
             PlayConfirmSound(console);
 
             var kept = box.Items.Count - loaded.Count;

@@ -32,16 +32,11 @@ public sealed partial class SafetyDepositBoxSystem
 
     /// <summary>
     /// Puts withdrawn items into the box: first each in the place it was saved in, then the rest, largest first, wherever
-    /// they fit. What the box no longer takes, also from inside an item, goes in <paramref name="refused"/> for
-    /// <see cref="DropRefusedItem"/>.
+    /// they fit. Returns whatever doesn't go in, for <see cref="DropRefusedItem"/>.
     /// </summary>
-    private void PutBackStoredItems(EntityUid boxEntity, StorageComponent storage, List<EntityUid> items, List<EntityUid> refused)
+    private List<EntityUid> PutBackStoredItems(EntityUid boxEntity, StorageComponent storage, List<EntityUid> items)
     {
-        foreach (var item in items)
-        {
-            TakeOutRefusedInside((boxEntity, storage), item, refused);
-        }
-
+        var refused = new List<EntityUid>();
         var unplaced = new List<EntityUid>();
         foreach (var item in items)
         {
@@ -63,6 +58,8 @@ public sealed partial class SafetyDepositBoxSystem
             if (!_storage.Insert(boxEntity, item, out _, storageComp: storage, playSound: false))
                 refused.Add(item);
         }
+
+        return refused;
     }
 
     private int ItemArea(EntityUid item)

@@ -66,8 +66,7 @@ public sealed partial class PersistentProfileSystem
 
     public bool SaveRoundEndItems(EntityUid uid, IEnumerable<EntityUid> entities)
     {
-        // WOLFGATE(SideServer): nothing can be kept from a round on a side server
-        if (_wgSide.IsSide || !TryGetProfile(uid, out var session, out var slot, out var profile))
+        if (!TryGetProfile(uid, out var session, out var slot, out var profile))
             return false;
 
         var items = new List<PersistentProfileItem>(profile.Items);

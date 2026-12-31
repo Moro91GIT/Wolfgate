@@ -170,13 +170,10 @@ public sealed partial class WGSynthSoftwareSystem : EntitySystem
         }
     }
 
-    [Dependency] private Content.Server._WG.SideServer.WGSideServerManager _side = default!;
-
     /// <summary>Adds a program to a body's library, and to the saved character if the core is that player's own.</summary>
     public bool Learn(Entity<WGSynthMemoryComponent> body, ProtoId<WGSynthProgramPrototype> program)
     {
-        // It couldn't be saved, and the stick would be gone.
-        if (_side.IsSide || !TryGetCore(body, out var core) || core.Comp.Library.Contains(program))
+        if (!TryGetCore(body, out var core) || core.Comp.Library.Contains(program))
             return false;
 
         core.Comp.Library.Add(program);
@@ -352,12 +349,6 @@ public sealed partial class WGSynthSoftwareSystem : EntitySystem
             return;
 
         args.Handled = true;
-        if (_side.IsSide)
-        {
-            _ready.Tell(args.User, "wg-side-only-main");
-            return;
-        }
-
         if (!TryComp(args.User, out WGSynthMemoryComponent? memory) || !TryGetCore((args.User, memory), out var core))
         {
             _ready.Tell(args.User, "wg-software-stick-no-core");
